@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: fake-profile-ml-service
+    runtime: python
+    buildCommand: pip install -r requirements.txt && python train_model.py
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --timeout 120
+    envVars:
+      - key: USE_MOCK
+        value: "true"
+      - key: PYTHON_VERSION
+        value: "3.11.0"
